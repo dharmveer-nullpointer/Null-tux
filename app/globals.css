@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #e0e0e0;
+  --green: #00ff88;
+  --green-dim: #00cc6a;
+  --cyan: #00e5ff;
+  --cyan-dim: #00b8d4;
+  --magenta: #ff00ff;
+  --amber: #ffab00;
+  --surface: #0a0f0a;
+  --surface-2: #111a11;
+  --border: #1a2e1a;
+  --border-glow: rgba(0, 255, 136, 0.15);
+  --text-muted: #6b7b6b;
+  --font-mono: "JetBrains Mono", "Geist Mono", monospace;
+  --font-sans: "Inter", "Geist", sans-serif;
+}
