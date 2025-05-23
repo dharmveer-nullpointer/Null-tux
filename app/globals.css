@@ -86,3 +86,8 @@ body {
   box-shadow: 0 0 15px rgba(0, 255, 136, 0.1), 0 0 60px rgba(0, 255, 136, 0.05),
     inset 0 0 15px rgba(0, 255, 136, 0.03);
 }
+
+.glow-box-cyan {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.1), 0 0 60px rgba(0, 229, 255, 0.05),
+    inset 0 0 15px rgba(0, 229, 255, 0.03);
+}
