@@ -166,3 +166,11 @@ body {
   z-index: 10;
   pointer-events: auto;
 }
+
+/* Terminal card */
+.terminal-card {
+  background: linear-gradient(135deg, rgba(0, 15, 0, 0.9), rgba(0, 10, 0, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  backdrop-filter: blur(20px);
+}
