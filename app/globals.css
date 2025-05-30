@@ -174,3 +174,13 @@ body {
   border-radius: 8px;
   backdrop-filter: blur(20px);
 }
+
+/* Distro card hover */
+.distro-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.distro-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--green);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
+}
