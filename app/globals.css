@@ -184,3 +184,24 @@ body {
   border-color: var(--green);
   box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
 }
+
+/* Link underline animation */
+.link-glow {
+  position: relative;
+  color: var(--green);
+  text-decoration: none;
+}
+.link-glow::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  transition: width 0.3s ease;
+}
+.link-glow:hover::after {
+  width: 100%;
+}
