@@ -72,7 +72,27 @@ export default function Navbar() {
           </div>
 
           {/* Mobile hamburger */}
-          
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden flex flex-col gap-1.5 p-2"
+            aria-label="Toggle navigation menu"
+          >
+            <span
+              className={`block w-5 h-0.5 bg-green transition-transform duration-300 ${
+                menuOpen ? "rotate-45 translate-y-2" : ""
+              }`}
+            />
+            <span
+              className={`block w-5 h-0.5 bg-green transition-opacity duration-300 ${
+                menuOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`block w-5 h-0.5 bg-green transition-transform duration-300 ${
+                menuOpen ? "-rotate-45 -translate-y-2" : ""
+              }`}
+            />
+          </button>
         </div>
       </div>
 
@@ -95,8 +115,18 @@ export default function Navbar() {
             </a>
           ))}
           <div className="flex gap-3 pt-2">
-            
-            
+            <Link
+              href="/login"
+              className="flex-1 text-center text-sm text-text-muted py-2 border border-border rounded hover:border-green/30 transition-colors"
+            >
+              Log in
+            </Link>
+            <Link
+              href="/signup"
+              className="flex-1 text-center text-sm bg-green/10 text-green py-2 rounded border border-green/20 hover:bg-green/20 transition-colors"
+            >
+              Sign up
+            </Link>
           </div>
         </div>
       </div>
