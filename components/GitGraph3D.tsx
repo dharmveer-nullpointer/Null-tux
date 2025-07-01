@@ -68,3 +68,72 @@ function Edge({ from, to, color }: { from: [number, number, number]; to: [number
     </mesh>
   );
 }
+
+/**
+ * 3D Git branch graph: nodes as glowing spheres, edges as thin cylinders.
+ */
+export default function GitGraph3D({ scale = 1 }: { scale?: number }) {
+  const groupRef = useRef<THREE.Group>(null!);
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useFrame((state) => {
+    if (!groupRef.current || prefersReduced) return;
+    const t = state.clock.getElapsedTime();
+    groupRef.current.rotation.y = Math.sin(t * 0.15) * 0.3;
+  });
+
+  return (
+    <group ref={groupRef} scale={scale} position={[0, -2.4, 0]}>
+      {/* Edges as thin cylinders */}
+      {EDGES.map((edge, i) => (
+        <Edge
+          key={`edge-${i}`}
+          from={NODES[edge.from].pos}
+          to={NODES[edge.to].pos}
+          color={NODES[edge.to].color}
+        />
+      ))}
+
+      {/* Nodes */}
+      {NODES.map((node, i) => (
+        <group key={`node-${i}`} position={node.pos}>
+          {/* Core sphere */}
+          <mesh>
+            <sphereGeometry args={[0.15, 16, 16]} />
+            <meshStandardMaterial
+              color={node.color}
+              emissive={node.color}
+              emissiveIntensity={0.8}
+              roughness={0.2}
+            />
+          </mesh>
+          {/* Outer glow */}
+          <mesh>
+            <sphereGeometry args={[0.25, 12, 12]} />
+            <meshStandardMaterial
+              color={node.color}
+              emissive={node.color}
+              emissiveIntensity={0.3}
+              transparent
+              opacity={0.15}
+            />
+          </mesh>
+        </group>
+      ))}
+
+      {/* HEAD label marker */}
+      <mesh position={[0.4, 4.8, 0]}>
+        <boxGeometry args={[0.6, 0.2, 0.05]} />
+        <meshStandardMaterial
+          color="#00ff88"
+          emissive="#00ff88"
+          emissiveIntensity={0.6}
+          transparent
+          opacity={0.8}
+        />
+      </mesh>
+    </group>
+  );
+}
