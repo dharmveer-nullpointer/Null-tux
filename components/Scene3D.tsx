@@ -170,3 +170,43 @@ function SectionObjects({ scrollProgress, isMobile }: { scrollProgress: number; 
     </>
   );
 }
+
+/* ── Main Scene Component ────────────────────────────── */
+export default function Scene3D() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const [dpr, setDpr] = useState<[number, number]>([1, 2]);
+  const [particleCount, setParticleCount] = useState(300);
+
+  const handleScroll = useCallback(() => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+    setScrollProgress(Math.min(1, Math.max(0, progress)));
+  }, []);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      setDpr(mobile ? [1, 1.5] : [1, 2]);
+      setParticleCount(mobile ? 100 : 300);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [handleScroll]);
+
+  return (
+    <div className="canvas-container" aria-hidden="true">
+      
+    </div>
+  );
+}
