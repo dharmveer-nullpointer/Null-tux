@@ -206,7 +206,34 @@ export default function Scene3D() {
 
   return (
     <div className="canvas-container" aria-hidden="true">
-      
+      <Canvas
+        dpr={dpr}
+        camera={{ position: [0, 0.5, 8], fov: 50, near: 0.1, far: 100 }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
+        style={{ background: "transparent" }}
+      >
+        {/* Lighting */}
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[5, 5, 5]} intensity={0.8} color="#ffffff" />
+        <pointLight position={[-3, 2, 4]} intensity={0.5} color="#00ff88" />
+        <pointLight position={[3, -1, 3]} intensity={0.3} color="#00e5ff" />
+
+        {/* Fog for depth */}
+        <fog attach="fog" args={["#000000", 8, 30]} />
+
+        {/* Camera controller */}
+        <ScrollCamera scrollProgress={scrollProgress} />
+
+        {/* Scene objects */}
+        <SectionObjects scrollProgress={scrollProgress} isMobile={isMobile} />
+
+        {/* Background particles */}
+        <Particles count={particleCount} />
+      </Canvas>
     </div>
   );
 }
