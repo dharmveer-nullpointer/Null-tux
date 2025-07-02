@@ -82,3 +82,91 @@ function ScrollCamera({ scrollProgress }: { scrollProgress: number }) {
 
   return null;
 }
+
+/* ── Section visibility controllers ──────────────────── */
+function SectionObjects({ scrollProgress, isMobile }: { scrollProgress: number; isMobile: boolean }) {
+  const tuxRef = useRef<THREE.Group>(null!);
+  const distrosRef = useRef<THREE.Group>(null!);
+  const terminalRef = useRef<THREE.Group>(null!);
+  const gitRef = useRef<THREE.Group>(null!);
+
+  useFrame(() => {
+    const p = scrollProgress;
+
+    // Tux: visible 0–0.3, fades out
+    if (tuxRef.current) {
+      const opacity = p < 0.15 ? 1 : p < 0.3 ? 1 - (p - 0.15) / 0.15 : 0;
+      tuxRef.current.visible = opacity > 0.01;
+      tuxRef.current.scale.setScalar(Math.max(0.01, opacity) * (isMobile ? 0.8 : 1.2));
+    }
+
+    // Distros: visible 0.15–0.45
+    if (distrosRef.current) {
+      const enter = p < 0.15 ? 0 : p < 0.25 ? (p - 0.15) / 0.1 : 1;
+      const exit = p > 0.45 ? 0 : p > 0.35 ? 1 - (p - 0.35) / 0.1 : 1;
+      const vis = Math.min(enter, exit);
+      distrosRef.current.visible = vis > 0.01;
+      distrosRef.current.scale.setScalar(Math.max(0.01, vis) * (isMobile ? 0.6 : 0.8));
+    }
+
+    // Terminal: visible 0.35–0.65
+    if (terminalRef.current) {
+      const enter = p < 0.35 ? 0 : p < 0.45 ? (p - 0.35) / 0.1 : 1;
+      const exit = p > 0.65 ? 0 : p > 0.55 ? 1 - (p - 0.55) / 0.1 : 1;
+      const vis = Math.min(enter, exit);
+      terminalRef.current.visible = vis > 0.01;
+      terminalRef.current.scale.setScalar(Math.max(0.01, vis) * (isMobile ? 0.7 : 1.0));
+    }
+
+    // Git: visible 0.55–0.85
+    if (gitRef.current) {
+      const enter = p < 0.55 ? 0 : p < 0.65 ? (p - 0.55) / 0.1 : 1;
+      const exit = p > 0.85 ? 0 : p > 0.75 ? 1 - (p - 0.75) / 0.1 : 1;
+      const vis = Math.min(enter, exit);
+      gitRef.current.visible = vis > 0.01;
+      gitRef.current.scale.setScalar(Math.max(0.01, vis) * (isMobile ? 0.6 : 0.8));
+    }
+  });
+
+  const distroCount = isMobile ? 3 : DISTROS.length;
+
+  return (
+    <>
+      {/* Tux penguin */}
+      <group ref={tuxRef}>
+        <TuxModel scale={1.2} />
+      </group>
+
+      {/* Distro cards */}
+      <group ref={distrosRef} position={[0, 0, -2]}>
+        {DISTROS.slice(0, distroCount).map((d, i) => {
+          const angle = (i / distroCount) * Math.PI * 2;
+          const radius = 3;
+          return (
+            <DistroCard3D
+              key={d.label}
+              label={d.label}
+              color={d.color}
+              index={i}
+              position={[
+                Math.sin(angle) * radius,
+                0,
+                Math.cos(angle) * radius - 2,
+              ]}
+            />
+          );
+        })}
+      </group>
+
+      {/* Terminal */}
+      <group ref={terminalRef} position={[0, 0.5, -1]}>
+        <TerminalModel scale={1.0} />
+      </group>
+
+      {/* Git graph */}
+      <group ref={gitRef} position={[0, 0, -1]}>
+        <GitGraph3D scale={0.8} />
+      </group>
+    </>
+  );
+}
