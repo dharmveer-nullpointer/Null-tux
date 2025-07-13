@@ -1,0 +1,59 @@
+"use client";
+
+import { useRef } from "react";
+import { useScrollReveal, useTerminalType } from "./useScrollAnimations";
+
+/* ═══════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════ */
+export function HeroSection() {
+  const ref = useRef<HTMLElement>(null);
+  useScrollReveal(ref);
+
+  return (
+    <section
+      ref={ref}
+      id="hero"
+      className="relative min-h-screen flex flex-col items-center justify-center px-4 text-center"
+    >
+      <div className="max-w-4xl mx-auto">
+        <p className="scroll-reveal text-green text-xs sm:text-sm uppercase tracking-[0.3em] mb-4 font-semibold">
+          Welcome to the Linux universe
+        </p>
+
+        <h1 className="scroll-reveal text-4xl sm:text-6xl lg:text-8xl font-black tracking-tight leading-none mb-6">
+          <span className="text-foreground">NULL</span>
+          <span className="text-green glow-green">—</span>
+          <span className="text-cyan glow-cyan">tux</span>
+        </h1>
+
+        <p className="scroll-reveal text-text-muted text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+          Explore Linux distros, master the terminal, learn Git workflows—all
+          wrapped in one immersive, open-source experience. Scroll to begin
+          your journey.
+        </p>
+
+        <div className="scroll-reveal flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="#distros"
+            className="px-6 py-3 bg-green/10 text-green border border-green/30 rounded-lg hover:bg-green/20 hover:border-green/50 transition-all duration-300 text-sm tracking-wide"
+          >
+            <span className="mr-2">$</span> explore --distros
+          </a>
+          <a
+            href="#terminal"
+            className="px-6 py-3 text-text-muted border border-border rounded-lg hover:border-cyan/30 hover:text-cyan transition-all duration-300 text-sm tracking-wide"
+          >
+            <span className="mr-2">$</span> open --terminal
+          </a>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="scroll-reveal mt-20 flex flex-col items-center gap-2 text-text-muted">
+          <span className="text-xs tracking-widest uppercase">Scroll</span>
+          <div className="w-px h-10 bg-gradient-to-b from-green/50 to-transparent" />
+        </div>
+      </div>
+    </section>
+  );
+}
