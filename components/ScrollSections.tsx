@@ -57,3 +57,60 @@ export function HeroSection() {
     </section>
   );
 }
+
+/* ═══════════════════════════════════════════════════════
+   DISTROS SECTION
+   ═══════════════════════════════════════════════════════ */
+const DISTROS_DATA = [
+  {
+    name: "Ubuntu",
+    color: "#E95420",
+    desc: "The most popular desktop distro. Beginner-friendly with a massive community.",
+    tag: "beginner",
+  },
+  {
+    name: "Fedora",
+    color: "#51A2DA",
+    desc: "Bleeding-edge tech with a focus on open-source purity. Red Hat backed.",
+    tag: "intermediate",
+  },
+  {
+    name: "Arch Linux",
+    color: "#1793D1",
+    desc: "Rolling release, minimalist. You build it from scratch—the Arch way.",
+    tag: "advanced",
+  },
+  {
+    name: "Debian",
+    color: "#D70A53",
+    desc: "The universal OS. Rock-solid stability, the foundation of Ubuntu.",
+    tag: "stable",
+  },
+  {
+    name: "openSUSE",
+    color: "#73BA25",
+    desc: "Enterprise-grade with YaST. Choose Tumbleweed (rolling) or Leap (stable).",
+    tag: "enterprise",
+  },
+  {
+    name: "NixOS",
+    color: "#7EBAE4",
+    desc: "Declarative system config with reproducible builds. The future of Linux.",
+    tag: "nix",
+  },
+];
+
+export function DistrosSection() {
+  const ref = useRef<HTMLElement>(null);
+  useScrollReveal(ref);
+
+  return (
+    <section
+      ref={ref}
+      id="distros"
+      className="relative min-h-screen flex items-center py-32 px-4"
+    >
+      
+    </section>
+  );
+}
