@@ -110,7 +110,69 @@ export function DistrosSection() {
       id="distros"
       className="relative min-h-screen flex items-center py-32 px-4"
     >
-      
+      <div className="max-w-6xl mx-auto w-full">
+        <div className="mb-16">
+          <p className="scroll-reveal text-green text-xs uppercase tracking-[0.3em] mb-3 font-semibold">
+            {`// 01. Choose Your Distro`}
+          </p>
+          <h2 className="scroll-reveal text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+            Linux
+            <span className="text-green glow-green"> Distributions</span>
+          </h2>
+          <p className="scroll-reveal text-text-muted text-sm sm:text-base mt-4 max-w-xl">
+            Each distribution is a different philosophy. Find the one that matches
+            your workflow.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {DISTROS_DATA.map((distro) => (
+            <div
+              key={distro.name}
+              className="scroll-reveal distro-card terminal-card p-6 group cursor-default"
+              style={
+                {
+                  "--accent": distro.color,
+                } as React.CSSProperties
+              }
+            >
+              {/* Top accent line */}
+              <div
+                className="h-0.5 w-12 rounded-full mb-4 transition-all duration-500 group-hover:w-full"
+                style={{ background: distro.color }}
+              />
+
+              {/* Distro icon placeholder */}
+              <div
+                className="w-10 h-10 rounded-lg mb-4 flex items-center justify-center text-lg font-bold border transition-colors duration-300"
+                style={{
+                  borderColor: distro.color + "40",
+                  color: distro.color,
+                  background: distro.color + "10",
+                }}
+              >
+                {distro.name[0]}
+              </div>
+
+              <h3 className="text-foreground font-semibold text-lg mb-2">
+                {distro.name}
+              </h3>
+              <p className="text-text-muted text-xs leading-relaxed mb-3">
+                {distro.desc}
+              </p>
+              <span
+                className="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded font-semibold"
+                style={{
+                  color: distro.color,
+                  background: distro.color + "15",
+                }}
+              >
+                {distro.tag}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
