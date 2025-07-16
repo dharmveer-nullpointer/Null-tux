@@ -176,3 +176,34 @@ export function DistrosSection() {
     </section>
   );
 }
+
+/* ═══════════════════════════════════════════════════════
+   TERMINAL / CLI SECTION
+   ═══════════════════════════════════════════════════════ */
+const TERMINAL_COMMANDS = [
+  "sudo apt update && sudo apt upgrade -y",
+  "neofetch",
+  "ls -la /etc/systemd/system/",
+  "systemctl status nginx",
+  "cat /proc/cpuinfo | head -20",
+  "find / -name '*.conf' -type f 2>/dev/null | head",
+  "chmod +x deploy.sh && ./deploy.sh",
+  "htop --tree",
+];
+
+export function TerminalSection() {
+  const ref = useRef<HTMLElement>(null);
+  const termRef = useRef<HTMLDivElement>(null);
+  useScrollReveal(ref);
+  useTerminalType(termRef, TERMINAL_COMMANDS);
+
+  return (
+    <section
+      ref={ref}
+      id="terminal"
+      className="relative min-h-screen flex items-center py-32 px-4"
+    >
+      
+    </section>
+  );
+}
