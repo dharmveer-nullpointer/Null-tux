@@ -203,7 +203,75 @@ export function TerminalSection() {
       id="terminal"
       className="relative min-h-screen flex items-center py-32 px-4"
     >
-      
+      <div className="max-w-5xl mx-auto w-full">
+        <div className="mb-16">
+          <p className="scroll-reveal text-cyan text-xs uppercase tracking-[0.3em] mb-3 font-semibold">
+            {`// 02. Command Line Interface`}
+          </p>
+          <h2 className="scroll-reveal text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+            Master the
+            <span className="text-cyan glow-cyan"> Terminal</span>
+          </h2>
+          <p className="scroll-reveal text-text-muted text-sm sm:text-base mt-4 max-w-xl">
+            The command line is where power users live. Watch commands execute as
+            you scroll.
+          </p>
+        </div>
+
+        {/* Terminal window */}
+        <div ref={termRef} className="scroll-reveal">
+          <div className="terminal-card glow-box-cyan overflow-hidden">
+            {/* Title bar */}
+            <div className="flex items-center gap-2 px-4 py-3 bg-surface-2/80 border-b border-border">
+              <div className="flex gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-red-500/70" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
+                <div className="w-3 h-3 rounded-full bg-green/70" />
+              </div>
+              <span className="text-text-muted text-xs ml-2 font-mono">
+                null-tux@linux:~
+              </span>
+            </div>
+
+            {/* Terminal body */}
+            <div className="p-6 min-h-[300px] sm:min-h-[400px] font-mono text-sm leading-7 scanlines relative">
+              <div className="terminal-output" />
+            </div>
+          </div>
+
+          {/* Info cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+            {[
+              {
+                label: "Package Managers",
+                value: "apt · dnf · pacman",
+                icon: "📦",
+              },
+              {
+                label: "Shell",
+                value: "bash · zsh · fish",
+                icon: "🐚",
+              },
+              {
+                label: "System Monitoring",
+                value: "htop · btop · glances",
+                icon: "📊",
+              },
+            ].map((card) => (
+              <div
+                key={card.label}
+                className="scroll-reveal terminal-card p-4 text-center"
+              >
+                <span className="text-2xl mb-2 block">{card.icon}</span>
+                <p className="text-xs text-text-muted uppercase tracking-wider mb-1">
+                  {card.label}
+                </p>
+                <p className="text-green text-sm font-medium">{card.value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
