@@ -275,3 +275,60 @@ export function TerminalSection() {
     </section>
   );
 }
+
+/* ═══════════════════════════════════════════════════════
+   GIT SECTION
+   ═══════════════════════════════════════════════════════ */
+const GIT_CONCEPTS = [
+  {
+    cmd: "git init",
+    title: "Initialize",
+    desc: "Create a new repository or reinitialize an existing one.",
+    color: "#00ff88",
+  },
+  {
+    cmd: "git branch feature/ui",
+    title: "Branch",
+    desc: "Create isolated workstreams. Branch early, branch often.",
+    color: "#00e5ff",
+  },
+  {
+    cmd: "git commit -m 'feat: add 3D scene'",
+    title: "Commit",
+    desc: "Snapshot your changes. Each commit is a node in the graph.",
+    color: "#ffab00",
+  },
+  {
+    cmd: "git merge feature/ui",
+    title: "Merge",
+    desc: "Combine branches. Resolve conflicts and unify history.",
+    color: "#ff00ff",
+  },
+  {
+    cmd: "git rebase main",
+    title: "Rebase",
+    desc: "Replay commits on top of another base. Clean, linear history.",
+    color: "#ff6b6b",
+  },
+  {
+    cmd: "git push origin main",
+    title: "Push",
+    desc: "Share your work with the world. Upstream your local commits.",
+    color: "#00ff88",
+  },
+];
+
+export function GitSection() {
+  const ref = useRef<HTMLElement>(null);
+  useScrollReveal(ref);
+
+  return (
+    <section
+      ref={ref}
+      id="git"
+      className="relative min-h-screen flex items-center py-32 px-4"
+    >
+      
+    </section>
+  );
+}
