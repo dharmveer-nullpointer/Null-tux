@@ -328,7 +328,78 @@ export function GitSection() {
       id="git"
       className="relative min-h-screen flex items-center py-32 px-4"
     >
-      
+      <div className="max-w-6xl mx-auto w-full">
+        <div className="mb-16">
+          <p className="scroll-reveal text-amber text-xs uppercase tracking-[0.3em] mb-3 font-semibold">
+            {`// 03. Version Control`}
+          </p>
+          <h2 className="scroll-reveal text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+            Git
+            <span className="text-amber" style={{ textShadow: "0 0 10px rgba(255,171,0,0.5)" }}>
+              {" "}Workflows
+            </span>
+          </h2>
+          <p className="scroll-reveal text-text-muted text-sm sm:text-base mt-4 max-w-xl">
+            Visualise branches, commits, and merges. The 3D graph behind you
+            grows as you scroll.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {GIT_CONCEPTS.map((item) => (
+            <div
+              key={item.cmd}
+              className="scroll-reveal terminal-card p-5 group hover:border-border-glow transition-all duration-300"
+            >
+              {/* Command */}
+              <div className="mb-3 px-3 py-1.5 rounded bg-black/60 border border-border/50 inline-block">
+                <code
+                  className="text-xs font-mono"
+                  style={{ color: item.color }}
+                >
+                  {item.cmd}
+                </code>
+              </div>
+
+              <h3 className="text-foreground font-semibold text-base mb-1.5">
+                {item.title}
+              </h3>
+              <p className="text-text-muted text-xs leading-relaxed">
+                {item.desc}
+              </p>
+
+              {/* Bottom accent */}
+              <div
+                className="mt-4 h-px w-0 group-hover:w-full transition-all duration-700 rounded-full"
+                style={{ background: item.color }}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Quick ref */}
+        <div className="scroll-reveal mt-12 terminal-card p-6 glow-box-green">
+          <h3 className="text-green text-sm font-semibold mb-4 uppercase tracking-wider">
+            Quick Reference
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+            {[
+              ["git log --oneline --graph", "Visual commit history"],
+              ["git stash pop", "Re-apply stashed changes"],
+              ["git cherry-pick <hash>", "Apply a specific commit"],
+              ["git bisect start", "Binary search for bugs"],
+            ].map(([cmd, desc]) => (
+              <div key={cmd} className="flex items-start gap-3">
+                <span className="text-green shrink-0">$</span>
+                <div>
+                  <span className="text-cyan">{cmd}</span>
+                  <span className="text-text-muted ml-2">— {desc}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
