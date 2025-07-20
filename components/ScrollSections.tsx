@@ -403,3 +403,20 @@ export function GitSection() {
     </section>
   );
 }
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER CTA SECTION (above the actual footer)
+   ═══════════════════════════════════════════════════════ */
+export function FooterCTA() {
+  const ref = useRef<HTMLElement>(null);
+  useScrollReveal(ref);
+
+  return (
+    <section
+      ref={ref}
+      className="relative min-h-[60vh] flex items-center justify-center py-32 px-4 text-center"
+    >
+      
+    </section>
+  );
+}
