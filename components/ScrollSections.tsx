@@ -416,7 +416,34 @@ export function FooterCTA() {
       ref={ref}
       className="relative min-h-[60vh] flex items-center justify-center py-32 px-4 text-center"
     >
-      
+      <div className="max-w-3xl mx-auto">
+        <p className="scroll-reveal text-green text-xs uppercase tracking-[0.3em] mb-4">
+          {`// Ready to dive in?`}
+        </p>
+        <h2 className="scroll-reveal text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight mb-6">
+          Start your
+          <span className="text-green glow-green"> Linux </span>
+          journey
+        </h2>
+        <p className="scroll-reveal text-text-muted text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+          Join the open-source community. Create an account to save your
+          progress, bookmark distros, and track your CLI mastery.
+        </p>
+        <div className="scroll-reveal flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="/signup"
+            className="px-8 py-3 bg-green text-black font-semibold rounded-lg hover:bg-green-dim transition-colors duration-300 text-sm tracking-wide"
+          >
+            Create Account
+          </a>
+          <a
+            href="/login"
+            className="px-8 py-3 text-text-muted border border-border rounded-lg hover:border-green/30 hover:text-foreground transition-all duration-300 text-sm tracking-wide"
+          >
+            Log In
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
