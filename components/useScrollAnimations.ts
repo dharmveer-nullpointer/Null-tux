@@ -49,3 +49,74 @@ export function useScrollReveal(triggerRef: React.RefObject<HTMLElement | null>)
     return () => ctx.revert();
   }, [triggerRef]);
 }
+
+/**
+ * Hook for animating terminal text typing on scroll.
+ */
+export function useTerminalType(
+  containerRef: React.RefObject<HTMLElement | null>,
+  commands: string[]
+) {
+  const indexRef = useRef(0);
+  const charRef = useRef(0);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      // Show all text immediately
+      const el = containerRef.current.querySelector(".terminal-output");
+      if (el) {
+        el.innerHTML = commands
+          .map(
+            (cmd) =>
+              `<div class="mb-2"><span class="text-green">$</span> <span class="text-foreground">${cmd}</span></div>`
+          )
+          .join("");
+      }
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: containerRef.current!,
+        start: "top 70%",
+        end: "bottom 30%",
+        onUpdate: (self) => {
+          const progress = self.progress;
+          const totalChars = commands.reduce((sum, c) => sum + c.length, 0);
+          const targetChar = Math.floor(progress * totalChars);
+
+          let accumulated = 0;
+          let html = "";
+
+          for (let i = 0; i < commands.length; i++) {
+            const cmd = commands[i];
+            const charsInCmd = Math.max(
+              0,
+              Math.min(cmd.length, targetChar - accumulated)
+            );
+            accumulated += cmd.length;
+
+            if (charsInCmd > 0) {
+              const typed = cmd.substring(0, charsInCmd);
+              const isComplete = charsInCmd >= cmd.length;
+              html += `<div class="mb-2"><span class="text-green">$</span> <span class="text-foreground">${typed}</span>${
+                !isComplete ? '<span class="cursor-blink text-green">▊</span>' : ""
+              }</div>`;
+            }
+          }
+
+          const el = containerRef.current?.querySelector(".terminal-output");
+          if (el) el.innerHTML = html;
+        },
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [containerRef, commands]);
+}
