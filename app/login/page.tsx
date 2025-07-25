@@ -1,0 +1,74 @@
+import Link from "next/link";
+import Penguin from "@/components/Penguin";
+
+export default function LoginPage() {
+  return (
+    <div className="min-h-screen bg-background grid-bg flex items-center justify-center px-4 py-16">
+      <div className="w-full max-w-md">
+        {/* Logo */}
+        <div className="text-center mb-10">
+          <Link href="/" className="inline-flex items-center gap-2 mb-6">
+            <span className="text-green font-bold text-2xl glow-green">NULL</span>
+            <span className="text-foreground font-light text-2xl">—</span>
+            <span className="text-cyan font-bold text-2xl glow-cyan">tux</span>
+          </Link>
+          <div className="flex justify-center mb-4">
+            <Penguin size={80} />
+          </div>
+          <h1 className="text-foreground text-2xl font-bold tracking-tight">
+            Welcome back
+          </h1>
+          <p className="text-text-muted text-sm mt-2">
+            Log in to your NULL-tux account
+          </p>
+        </div>
+
+        {/* Form */}
+        <div className="terminal-card glow-box-green p-8">
+          <div className="space-y-5">
+            <div>
+              <label
+                htmlFor="login-email"
+                className="block text-xs text-text-muted uppercase tracking-wider mb-2 font-semibold"
+              >
+                Email
+              </label>
+              
+            </div>
+            <div>
+              <label
+                htmlFor="login-password"
+                className="block text-xs text-text-muted uppercase tracking-wider mb-2 font-semibold"
+              >
+                Password
+              </label>
+              
+            </div>
+
+            {/* Placeholder button — no auth logic */}
+            <button
+              type="button"
+              className="w-full bg-green text-black font-semibold py-3 rounded-lg hover:bg-green-dim transition-colors duration-300 text-sm tracking-wide cursor-default"
+            >
+              $ login --session
+            </button>
+          </div>
+
+          <div className="mt-6 text-center text-xs text-text-muted">
+            Don&apos;t have an account?{" "}
+            <Link href="/signup" className="text-green hover:underline">
+              Sign up
+            </Link>
+          </div>
+        </div>
+
+        {/* Back link */}
+        <div className="mt-8 text-center">
+          <Link href="/" className="text-text-muted text-xs hover:text-green transition-colors">
+            ← Back to home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
