@@ -33,7 +33,12 @@ export default function SignupPage() {
               >
                 Username
               </label>
-              
+              <input
+                id="signup-username"
+                type="text"
+                placeholder="penguin_hacker"
+                className="w-full bg-black/60 border border-border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-text-muted/50 focus:border-green/50 focus:outline-none focus:ring-1 focus:ring-green/20 transition-colors font-mono"
+              />
             </div>
             <div>
               <label
