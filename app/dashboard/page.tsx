@@ -35,7 +35,24 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-background grid-bg">
       {/* Top bar */}
-      
+      <header className="border-b border-border bg-black/80 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2">
+            <span className="text-green font-bold text-lg glow-green">NULL</span>
+            <span className="text-foreground font-light text-lg">—</span>
+            <span className="text-cyan font-bold text-lg glow-cyan">tux</span>
+          </Link>
+
+          <div className="flex items-center gap-4">
+            <span className="text-text-muted text-xs font-mono hidden sm:block">
+              tux@null-tux:~/dashboard
+            </span>
+            <div className="w-8 h-8 rounded-full bg-green/10 border border-green/30 flex items-center justify-center">
+              <Penguin size={20} />
+            </div>
+          </div>
+        </div>
+      </header>
 
       
     </div>
